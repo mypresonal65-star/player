@@ -33,42 +33,45 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.03);
       transition: all 0.2s ease;
     }
-    /* video container – smooth radius */
     .video-container {
       border-radius: 28px;
       overflow: hidden;
       background: #0b0e14;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
     }
-    /* video.js custom skin – clean, minimal, modern */
+    /* ----- video.js custom skin : clean, aligned, smooth ----- */
     .video-js .vjs-control-bar {
-      background: rgba(10, 14, 22, 0.75) !important;
-      backdrop-filter: blur(12px) saturate(1.4);
+      background: rgba(10, 14, 22, 0.7) !important;
+      backdrop-filter: blur(14px) saturate(1.4);
       border-radius: 60px !important;
       margin: 0 12px 16px 12px !important;
       width: auto !important;
-      padding: 0 12px !important;
-      height: 52px !important;
+      padding: 0 14px !important;
+      height: 54px !important;
       display: flex !important;
       align-items: center !important;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
       border: none !important;
+      gap: 2px;
     }
     .video-js .vjs-control {
       color: #f0f4ff !important;
       opacity: 0.9;
       transition: 0.15s;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
     .video-js .vjs-control:hover {
       opacity: 1;
       color: #fff !important;
     }
     .video-js .vjs-play-control {
-      font-size: 1.5em !important;
-      margin-right: 8px !important;
+      font-size: 1.4em !important;
+      margin-right: 4px !important;
     }
     .video-js .vjs-volume-panel {
-      margin-left: 6px !important;
+      margin-left: 2px !important;
     }
     .video-js .vjs-volume-bar {
       background: rgba(255, 255, 255, 0.2) !important;
@@ -77,7 +80,7 @@
       background: #6c8cff !important;
     }
     .video-js .vjs-progress-control .vjs-progress-holder {
-      background: rgba(255, 255, 255, 0.15) !important;
+      background: rgba(255, 255, 255, 0.12) !important;
       border-radius: 20px !important;
       height: 6px !important;
     }
@@ -86,69 +89,51 @@
       border-radius: 20px !important;
     }
     .video-js .vjs-time-control {
-      font-size: 0.9rem !important;
-      padding: 0 6px !important;
+      font-size: 0.85rem !important;
+      padding: 0 4px !important;
       color: #bcc8e6 !important;
     }
     .video-js .vjs-current-time {
-      margin-left: 8px !important;
+      margin-left: 4px !important;
     }
     .video-js .vjs-remaining-time {
       display: none !important;
     }
-    /* hide big play button (clean) */
+    /* hide big play button */
     .video-js .vjs-big-play-button {
       display: none !important;
     }
-    /* custom speed button – we replace text with '⚡' but keep label */
-    .vjs-speed-control {
-      cursor: pointer;
-      display: flex !important;
-      align-items: center;
-      justify-content: center;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 40px;
-      padding: 0 12px !important;
-      height: 32px !important;
-      margin: 0 6px !important;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: 0.15s;
-      color: #d3defa !important;
-      font-size: 0.9rem !important;
+    /* hide unwanted default buttons */
+    .video-js .vjs-picture-in-picture-control,
+    .video-js .vjs-captions-button,
+    .video-js .vjs-seek-button,
+    .video-js .vjs-seek-to-live-control {
+      display: none !important;
     }
-    .vjs-speed-control:hover {
-      background: rgba(108, 140, 255, 0.2);
-      border-color: rgba(108, 140, 255, 0.3);
-    }
-    .vjs-speed-control .vjs-menu-button {
-      display: none; /* we use custom dropdown via html select */
-    }
-    /* custom speed select inside control bar */
+    /* ---- custom speed select ---- */
     .speed-select-wrap {
       display: flex;
       align-items: center;
-      margin: 0 6px 0 2px;
+      margin: 0 2px 0 4px;
     }
     .speed-select-wrap select {
       background: rgba(20, 28, 44, 0.7);
       backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 40px;
-      padding: 6px 12px 6px 14px;
+      padding: 5px 28px 5px 14px;
       color: #d3defa;
       font-weight: 500;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       cursor: pointer;
       outline: none;
-      transition: 0.15s;
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a0b4e0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 34px;
-      min-width: 72px;
+      background-position: right 10px center;
+      background-size: 10px;
+      min-width: 68px;
+      transition: 0.15s;
     }
     .speed-select-wrap select:hover {
       background-color: rgba(40, 52, 80, 0.7);
@@ -158,45 +143,31 @@
       background: #1e2638;
       color: #eaf0ff;
     }
-    /* volume icon + slider inline */
-    .vjs-volume-panel .vjs-volume-control {
-      background: transparent !important;
+    /* fullscreen button */
+    .video-js .vjs-fullscreen-control {
+      display: flex !important;
+      margin-left: 2px !important;
+      font-size: 1.3em !important;
     }
-    /* hide unwanted buttons (we keep only needed) */
-    .video-js .vjs-picture-in-picture-control,
-    .video-js .vjs-fullscreen-control,
-    .video-js .vjs-captions-button {
-      display: none !important;
-    }
-    /* volume button remain */
-    .video-js .vjs-mute-control {
-      margin-right: 2px !important;
-    }
-    /* spacing */
+    /* align controls: order & flex */
     .vjs-control-bar .vjs-play-control { order: 1; }
     .vjs-control-bar .vjs-current-time { order: 2; }
     .vjs-control-bar .vjs-time-divider { order: 3; display: none; }
     .vjs-control-bar .vjs-duration { order: 4; }
-    .vjs-control-bar .vjs-progress-control { order: 5; flex: 3 1 auto; }
+    .vjs-control-bar .vjs-progress-control { order: 5; flex: 3 1 120px; min-width: 80px; }
     .vjs-control-bar .vjs-volume-panel { order: 6; }
     .vjs-control-bar .speed-select-wrap { order: 7; }
-    /* extra right spacer */
-    .vjs-control-bar .vjs-spacer { display: none; }
-    /* spacebar support & hide forward/backward buttons */
-    .video-js .vjs-control:not(.vjs-play-control):not(.vjs-mute-control):not(.vjs-volume-panel) {
-      /* keep only needed controls visible; but we hide the seek buttons via css */
+    .vjs-control-bar .vjs-fullscreen-control { order: 8; }
+
+    /* fix volume panel alignment */
+    .vjs-volume-panel .vjs-volume-control {
+      background: transparent !important;
     }
-    .video-js .vjs-seek-to-live-control,
-    .video-js .vjs-seek-button {
-      display: none !important;
+    .vjs-mute-control {
+      margin-right: 2px !important;
     }
-    /* custom forward/backward are hidden – keyboard only */
-    .video-js .vjs-control-bar .vjs-icon-replay,
-    .video-js .vjs-control-bar .vjs-icon-forward {
-      display: none !important;
-    }
-    /* small tweaks for mobile */
-    @media (max-width: 600px) {
+    /* responsive */
+    @media (max-width: 640px) {
       .player-wrapper {
         padding: 10px 10px 18px;
         border-radius: 28px;
@@ -204,23 +175,47 @@
       .video-js .vjs-control-bar {
         height: 46px !important;
         margin: 0 6px 10px 6px !important;
-        padding: 0 6px !important;
+        padding: 0 8px !important;
+        border-radius: 40px !important;
+        gap: 1px;
       }
-      .vjs-control-bar .vjs-progress-control {
-        min-width: 60px !important;
+      .video-js .vjs-progress-control {
+        margin: 0 4px !important;
+        min-width: 50px !important;
+      }
+      .video-js .vjs-current-time, .video-js .vjs-duration {
+        font-size: 0.7rem !important;
+        padding: 0 2px !important;
       }
       .speed-select-wrap select {
-        font-size: 0.75rem;
-        padding: 4px 28px 4px 10px;
-        min-width: 60px;
+        font-size: 0.7rem;
+        padding: 3px 24px 3px 10px;
+        min-width: 56px;
+      }
+      .video-js .vjs-play-control {
+        font-size: 1.2em !important;
+        margin-right: 2px !important;
       }
     }
-    /* loading / fallback */
-    .video-js .vjs-loading-spinner {
-      border-color: #6c8cff !important;
-    }
-    .video-js .vjs-error .vjs-error-display {
-      background: transparent !important;
+    @media (max-width: 430px) {
+      .video-js .vjs-control-bar {
+        height: 40px !important;
+        padding: 0 4px !important;
+        margin: 0 4px 8px 4px !important;
+      }
+      .video-js .vjs-progress-control {
+        min-width: 30px !important;
+        margin: 0 2px !important;
+      }
+      .video-js .vjs-current-time, .video-js .vjs-duration {
+        font-size: 0.6rem !important;
+      }
+      .speed-select-wrap select {
+        font-size: 0.6rem;
+        padding: 2px 20px 2px 8px;
+        min-width: 48px;
+        background-position: right 6px center;
+      }
     }
   </style>
 </head>
@@ -235,8 +230,8 @@
       playsinline
       data-setup='{"fluid": true, "html5": {"hls": {"enableLowInitialPlaylist": true, "overrideNative": true}}}'
     >
-      <!-- replace src with your own HSL / m3u8 link -->
-      <source src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" type="application/x-mpegURL">
+      <!-- replace with your HSL / m3u8 link -->
+      <source src="https://vs.classplusapp.com/hls/6a8c3b97014a917a0f81ac5e/720p20.m3u8" type="application/x-mpegURL">
       <p class="vjs-no-js">Please enable JavaScript to view this player.</p>
     </video>
   </div>
@@ -255,11 +250,8 @@
           'durationDisplay',
           'progressControl',
           'volumePanel',
-          { 
-            // custom speed control – we will inject select manually
-            name: 'customSpeed',
-            type: 'custom'
-          }
+          { name: 'customSpeed', type: 'custom' },
+          'fullscreenToggle'
         ]
       }
     });
@@ -269,20 +261,15 @@
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
       if (e.code === 'Space') {
         e.preventDefault();
-        if (player.paused()) {
-          player.play();
-        } else {
-          player.pause();
-        }
+        if (player.paused()) player.play();
+        else player.pause();
       }
     });
 
-    // ---- 2. Keyboard right/left arrow: +10s / -10s (no visible buttons) ----
+    // ---- 2. Keyboard arrows: +10s / -10s (no visible buttons) ----
     document.addEventListener('keydown', function(e) {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-      // ignore if any modifier
       if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
-      
       const key = e.key;
       if (key === 'ArrowRight') {
         e.preventDefault();
@@ -295,10 +282,8 @@
       }
     });
 
-    // ---- 3. playback speed select (settings option) ----
-    // we inject a custom select element into the control bar
+    // ---- 3. Inject speed select (settings) ----
     player.ready(function() {
-      // build speed select
       const speedSelect = document.createElement('select');
       speedSelect.className = 'vjs-speed-select';
       const speeds = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
@@ -310,14 +295,12 @@
         speedSelect.appendChild(opt);
       });
 
-      // style wrapper
       const wrapper = document.createElement('div');
       wrapper.className = 'speed-select-wrap';
       wrapper.appendChild(speedSelect);
 
-      // insert after volume panel (or at the end)
       const controlBar = player.controlBar.el();
-      // find volume panel
+      // find volume panel and insert after it (so order stays)
       const volumePanel = controlBar.querySelector('.vjs-volume-panel');
       if (volumePanel) {
         volumePanel.parentNode.insertBefore(wrapper, volumePanel.nextSibling);
@@ -325,120 +308,63 @@
         controlBar.appendChild(wrapper);
       }
 
-      // change playback rate
       speedSelect.addEventListener('change', function() {
         const val = parseFloat(this.value);
-        if (!isNaN(val)) {
-          player.playbackRate(val);
-        }
+        if (!isNaN(val)) player.playbackRate(val);
       });
 
-      // set initial
       player.playbackRate(1.0);
 
-      // ---- 4. volume button already exists (vjs-mute-control) ----
-      // we keep it, no extra work.
-
-      // additional: hide any extra controls that may appear (like picture in picture)
-      // we already hide with css
+      // ensure fullscreen button is visible (it's already in children)
+      // but we re-order using flex order (done in css)
     });
 
-    // ---- fix for HLS / m3u8 with videojs-contrib-hls ----
-    // The source is already set, but we ensure HLS is used.
-    // Also if the source fails, we can fallback but it's fine.
+    // ---- error handler ----
     player.on('error', function() {
-      console.warn('player error (maybe network) — but HLS supported');
+      console.warn('player error (maybe network) — HLS supported');
     });
 
-    // ---- extra: clean UI, hide big play button, ensure smooth ----
-    // already done via CSS
-
-    // handle source change: if needed, but we keep static.
-    console.log('🎬 Player ready · HSL / HLS supported · keyboard: space, ← →');
+    console.log('🎬 Player ready · HSL/HLS · keyboard: space, ← → · fullscreen added');
   })();
 </script>
 
-<!-- additional small style for speed select inside videojs controlbar -->
+<!-- extra alignment fixes -->
 <style>
-  /* make sure the speed select is aligned */
-  .video-js .vjs-control-bar .speed-select-wrap {
-    display: flex;
-    align-items: center;
-    margin: 0 4px 0 6px;
+  /* ensure all controls are vertically centered */
+  .video-js .vjs-control-bar .vjs-control {
+    line-height: 1;
+    height: auto;
   }
-  .video-js .vjs-control-bar .speed-select-wrap select {
-    background: rgba(20, 28, 44, 0.7);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 40px;
-    padding: 5px 28px 5px 14px;
-    color: #d3defa;
-    font-weight: 500;
-    font-size: 0.8rem;
-    cursor: pointer;
-    outline: none;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a0b4e0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 10px;
-    min-width: 68px;
+  .video-js .vjs-control-bar .vjs-progress-control {
+    height: auto;
+    padding: 0 4px;
   }
-  .video-js .vjs-control-bar .speed-select-wrap select:hover {
-    background-color: rgba(40, 52, 80, 0.7);
-    border-color: rgba(108, 140, 255, 0.3);
+  .video-js .vjs-progress-holder {
+    height: 6px !important;
   }
-  .video-js .vjs-control-bar .speed-select-wrap select option {
-    background: #1e2638;
-    color: #eaf0ff;
+  /* time display */
+  .video-js .vjs-time-control {
+    line-height: 1.4;
   }
-  /* keep volume button visible */
-  .video-js .vjs-mute-control {
-    margin-right: 2px !important;
+  /* volume slider */
+  .video-js .vjs-volume-panel {
+    display: flex !important;
+    align-items: center !important;
   }
-  /* ensure play button is visible */
-  .video-js .vjs-play-control .vjs-icon-placeholder:before {
-    font-size: 1.3em;
+  /* fullscreen icon */
+  .video-js .vjs-fullscreen-control .vjs-icon-placeholder:before {
+    font-size: 1.2em;
   }
-  /* hide any stray buttons */
+  /* hide any leftover buttons */
   .video-js .vjs-remaining-time {
     display: none !important;
   }
   .video-js .vjs-live-control {
     display: none !important;
   }
-  /* fine tune progress */
-  .video-js .vjs-progress-control {
-    margin: 0 12px !important;
-  }
-  /* backdrop for control bar */
-  .video-js .vjs-control-bar {
-    border-radius: 60px !important;
-    background: rgba(10, 14, 22, 0.7) !important;
-    backdrop-filter: blur(14px) !important;
-    margin: 0 12px 16px 12px !important;
-    padding: 0 12px !important;
-    height: 52px !important;
-  }
-  /* responsive */
-  @media (max-width: 500px) {
-    .video-js .vjs-control-bar {
-      height: 44px !important;
-      margin: 0 6px 10px 6px !important;
-      padding: 0 8px !important;
-      border-radius: 40px !important;
-    }
-    .video-js .vjs-progress-control {
-      margin: 0 6px !important;
-    }
-    .video-js .vjs-current-time, .video-js .vjs-duration {
-      font-size: 0.7rem !important;
-    }
-    .speed-select-wrap select {
-      font-size: 0.7rem;
-      padding: 3px 24px 3px 10px;
-      min-width: 56px;
-    }
+  /* hover effect for fullscreen */
+  .video-js .vjs-fullscreen-control:hover {
+    color: #fff !important;
   }
 </style>
 </body>
